@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haz clic en el Cuadrado</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+        }
+
+        #score {
+            font-size: 24px;
+            margin-top: 20px;
+        }
+
+        #square {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-color: green;
+            cursor: pointer;
+        }
+
+        /* Estilo para centrar el contenido de la página */
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="score">Puntos: 0</div>
+        <div id="square"></div>
+    </div>
+
+    <script>
+        let score = 0;  // Puntuación del jugador
+        let square = document.getElementById('square');
+        let scoreElement = document.getElementById('score');
+
+        // Función para mover el cuadrado a una posición aleatoria
+        function moveSquare() {
+            let maxX = window.innerWidth - 100;  // Rango para mover el cuadrado en el eje X
+            let maxY = window.innerHeight - 100;  // Rango para mover el cuadrado en el eje Y
+
+            let randomX = Math.random() * maxX;  // Posición aleatoria en X
+            let randomY = Math.random() * maxY;  // Posición aleatoria en Y
+
+            square.style.left = `${randomX}px`;  // Posicionar el cuadrado
+            square.style.top = `${randomY}px`;  // Posicionar el cuadrado
+        }
+
+        // Incrementar puntos y mover el cuadrado cuando se hace clic en él
+        square.addEventListener('click', () => {
+            score++;  // Incrementar los puntos
+            scoreElement.textContent = `Puntos: ${score}`;  // Actualizar el puntaje
+            moveSquare();  // Mover el cuadrado a una nueva posición
+        });
+
+        // Mover el cuadrado inicialmente
+        moveSquare();
+    </script>
+</body>
+</html>
